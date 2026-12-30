@@ -29,12 +29,12 @@ def main():
     start_date = (now_jst - timedelta(days=7)).date()
     end_date = (now_jst + timedelta(days=60)).date()
 
-    # 暦の基準に合わせやすいよう JST 正午（12:00）で算出
+    # 参照元カレンダーに合わせて JST 19:00 の輝面率を算出
     cur = start_date
     new_illum = {}
     while cur <= end_date:
-        dt_noon = datetime(cur.year, cur.month, cur.day, 12, 0, 0, tzinfo=JST)
-        t = ts.from_datetime(dt_noon)
+        dt_illum = datetime(cur.year, cur.month, cur.day, 19, 0, 0, tzinfo=JST)
+        t = ts.from_datetime(dt_illum)
         apparent_moon = earth.at(t).observe(moon).apparent()
         pct = round(float(apparent_moon.fraction_illuminated(sun) * 100.0), 1)
         new_illum[cur.isoformat()] = pct
